@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'Safe Beacon',
+    image: '/images/projects/safety-beacon.jpg',
+    description:
+      'Web application that sends vital information about a user to selected contacts in the event of an emergency.',
+    link: 'https://nostalgic-gates-56e78a.netlify.com/',
+    github: 'https://github.com/phongnguyen39/emergency',
+    tech: 'Angular 7, Google Maps API, MongoDB',
+  },
+  {
+    title: 'Alphabet',
+    image: '/images/projects/education.jpg',
+    description: 'Web application that generates random letters and words for new learners.',
+    link: 'https://agitated-benz-4b9561.netlify.com/',
+    github: 'https://github.com/phongnguyen39/Education_React_App',
+    tech: 'React, Words API',
+  },
+  {
+    title: 'Ninjaman',
+    image: '/images/projects/pacman.jpg',
+    description: 'Mock Pacman game.',
+    link: 'https://wonderful-bassi-5714e4.netlify.com/',
+    github: 'https://github.com/phongnguyen39/pacman_emulator',
+    tech: 'HTML, CSS, Vanilla JS',
+  },
+];
+---
+
+<BaseLayout title="Projects | Phong Nguyen" description="A few projects Phong Nguyen has built.">
+  <main class="wrapper">
+    <h1 class="page-title">Projects</h1>
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <article class="project-card">
+          <h2>{project.title}</h2>
+          <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+          <p>{project.description}</p>
+          <p class="project-links">
+            <a href={project.link} target="_blank" rel="noopener">Link</a> |{' '}
+            <a href={project.github} target="_blank" rel="noopener">Github</a>
+          </p>
+          <p class="project-tech">Tech Stack | {project.tech}</p>
+        </article>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

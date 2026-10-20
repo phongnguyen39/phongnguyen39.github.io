@@ -1,0 +1,32 @@
+---
+const name = 'PHONG NGUYEN';
+const letters = name.split('');
+
+const navLinks = [
+  { label: 'Github', href: 'https://github.com/phongnguyen39' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Email', href: 'mailto:developer.phong@gmail.com' },
+  { label: 'Linkedin', href: 'https://www.linkedin.com/in/phongnguyenmha' },
+  { label: 'Home', href: '/' },
+];
+---
+
+<header class="site-header">
+  <div class="wrapper">
+    <h1 class="site-title">
+      <a href="/" aria-label="Phong Nguyen home">
+        {letters.map((letter, i) => (
+          <span style={`animation-delay: ${0.08 * i}s`}>{letter === ' ' ? ' ' : letter}</span>
+        ))}
+      </a>
+    </h1>
+    <nav class="site-nav">
+      {navLinks.map((link) => (
+        <a href={link.href} target={link.href.startsWith('http') || link.href.startsWith('mailto') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'Phong Nguyen', description = 'Phong Nguyen — web developer, data & automation notes.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <SiteHeader />
+    <slot />
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} Phong Nguyen</p>
+    </footer>
+  </body>
+</html>
