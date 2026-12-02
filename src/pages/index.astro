@@ -1,23 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const tags = ['healthcare', 'web dev', 'data analysis', 'data viz'];
+const domains = ['healthcare', 'web dev', 'data analysis', 'data viz'];
+
+const skills = [
+  'Astro',
+  'TypeScript',
+  'React',
+  'Angular',
+  'Node.js',
+  'Netlify Functions',
+  'PWA / Offline apps',
+  'AWS',
+  'Python',
+];
 ---
 
 <BaseLayout title="Phong Nguyen">
   <section class="hero">
-    <div class="wrapper">
-      <div class="hero-intro">
-        <h2>I dabble in...</h2>
-        <div class="hero-tags">
-          {tags.map((tag, i) => (
-            <span style={`animation-delay: ${0.15 * i}s`}>{tag}</span>
-          ))}
-        </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrapper hero-inner">
+      <p class="hero-eyebrow">Hi, I'm</p>
+      <h2 class="hero-name">Phong Nguyen</h2>
+      <p class="hero-lede">
+        Web developer in California, building things at the intersection of{' '}
+        <strong>healthcare</strong>, <strong>web dev</strong>, and <strong>data</strong>.
+      </p>
+      <div class="hero-tags">
+        {domains.map((tag) => (
+          <span class="chip">{tag}</span>
+        ))}
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/projects">View projects</a>
+        <a class="btn btn-ghost" href="/blog">Read the blog</a>
       </div>
     </div>
-    <p id="fun-stat" class="fun-stat"></p>
   </section>
+
+  <section class="skills">
+    <div class="wrapper">
+      <h3 class="section-label">Tools &amp; tech I've been using lately</h3>
+      <ul class="skill-chips">
+        {skills.map((skill) => (
+          <li class="chip chip-outline">{skill}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <p id="fun-stat" class="fun-stat wrapper"></p>
 
   <script>
     const el = document.getElementById('fun-stat');

@@ -3,29 +3,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = [
   {
+    title: 'Learning Quest',
+    year: '2026',
+    description:
+      "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
+    link: 'https://learning-quest-phong.netlify.app',
+    github: 'https://github.com/phongnguyen39/learning_quest',
+    tech: ['JavaScript', 'PWA / Service Worker', 'Netlify Functions', 'Netlify Blobs'],
+  },
+  {
+    title: 'phongnguyendev.com',
+    year: '2026',
+    description:
+      "This site. Rebuilt from a static Bootstrap/jQuery page into Astro with Markdown content collections, continuously deployed on Netlify.",
+    link: 'https://www.phongnguyendev.com',
+    github: 'https://github.com/phongnguyen39/phongnguyen39.github.io',
+    tech: ['Astro', 'Markdown', 'Netlify CI/CD'],
+  },
+  {
     title: 'Safe Beacon',
-    image: '/images/projects/safety-beacon.jpg',
+    year: '2019',
     description:
       'Web application that sends vital information about a user to selected contacts in the event of an emergency.',
-    link: 'https://nostalgic-gates-56e78a.netlify.com/',
     github: 'https://github.com/phongnguyen39/emergency',
-    tech: 'Angular 7, Google Maps API, MongoDB',
+    tech: ['Angular 7', 'Google Maps API', 'MongoDB'],
   },
   {
     title: 'Alphabet',
-    image: '/images/projects/education.jpg',
+    year: '2019',
     description: 'Web application that generates random letters and words for new learners.',
-    link: 'https://agitated-benz-4b9561.netlify.com/',
     github: 'https://github.com/phongnguyen39/Education_React_App',
-    tech: 'React, Words API',
-  },
-  {
-    title: 'Ninjaman',
-    image: '/images/projects/pacman.jpg',
-    description: 'Mock Pacman game.',
-    link: 'https://wonderful-bassi-5714e4.netlify.com/',
-    github: 'https://github.com/phongnguyen39/pacman_emulator',
-    tech: 'HTML, CSS, Vanilla JS',
+    tech: ['React', 'Words API'],
   },
 ];
 ---
@@ -33,19 +41,33 @@ const projects = [
 <BaseLayout title="Projects | Phong Nguyen" description="A few projects Phong Nguyen has built.">
   <main class="wrapper">
     <h1 class="page-title">Projects</h1>
+    <p class="page-intro">A mix of what I'm building now and a couple of earlier pieces.</p>
+
     <div class="projects-grid">
       {projects.map((project) => (
         <article class="project-card">
-          <h2>{project.title}</h2>
-          <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+          <div class="project-card-head">
+            <h2>{project.title}</h2>
+            <span class="project-year">{project.year}</span>
+          </div>
           <p>{project.description}</p>
+          <ul class="chip-row">
+            {project.tech.map((t) => (
+              <li class="chip chip-outline">{t}</li>
+            ))}
+          </ul>
           <p class="project-links">
-            <a href={project.link} target="_blank" rel="noopener">Link</a> |{' '}
-            <a href={project.github} target="_blank" rel="noopener">Github</a>
+            {project.link && (
+              <a class="btn btn-primary btn-sm" href={project.link} target="_blank" rel="noopener">Live site</a>
+            )}
+            <a class="btn btn-ghost btn-sm" href={project.github} target="_blank" rel="noopener">GitHub</a>
           </p>
-          <p class="project-tech">Tech Stack | {project.tech}</p>
         </article>
       ))}
     </div>
+
+    <p class="page-footnote">
+      More bootcamp-era experiments on <a href="https://github.com/phongnguyen39?tab=repositories" target="_blank" rel="noopener">my GitHub profile</a>.
+    </p>
   </main>
 </BaseLayout>
