@@ -13,7 +13,6 @@ Personal site and project/blog notes, built with [Astro](https://astro.build) an
 │   ├── layouts/          BaseLayout
 │   ├── pages/            index, projects, blog/index, blog/[...slug]
 │   └── styles/           global.css
-└── legacy/                archived pre-rebuild static site (not deployed)
 ```
 
 ## Commands
