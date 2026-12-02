@@ -19,6 +19,33 @@ const projects = [
     builtWithClaude: true,
   },
   {
+    title: 'Burrow Books',
+    year: '2026',
+    description:
+      "A reading app for my kids — a weekly-updated library of classic stories, with spelling practice and comprehension quizzes built in for every chapter.",
+    link: 'https://claude.ai/artifact/S7YTwYzSLnEWFeofg4sH1n',
+    builtWithClaude: true,
+    badge: 'Built with Claude',
+  },
+  {
+    title: 'Daily Action Tracker',
+    year: '2026',
+    description:
+      "A personal habit tracker — a handful of daily check-ins, streaks, and a two-week history view to build consistency one day at a time.",
+    link: 'https://claude.ai/artifact/BwjBfo57SXwtT78kPSybNP',
+    builtWithClaude: true,
+    badge: 'Built with Claude',
+  },
+  {
+    title: 'Homestead Scout',
+    year: '2026',
+    description:
+      "A house-hunting tool that ranks listings against the criteria that matter most to my family, with adjustable weights and map links for each one.",
+    link: 'https://claude.ai/artifact/RU1txjNmCMy518t9DyHvix',
+    builtWithClaude: true,
+    badge: 'Built with Claude',
+  },
+  {
     title: 'Safe Beacon',
     year: '2019',
     description:
@@ -52,7 +79,7 @@ const projects = [
 
           {project.builtWithClaude ? (
             <ul class="chip-row">
-              <li class="chip">Built with Claude Code</li>
+              <li class="chip">{project.badge || 'Built with Claude Code'}</li>
             </ul>
           ) : (
             <ul class="chip-row">
