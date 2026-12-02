@@ -1,6 +1,6 @@
 # phongnguyendev.com
 
-Personal site and project/blog notes, built with [Astro](https://astro.build) and deployed to GitHub Pages via GitHub Actions.
+Personal site and project/blog notes, built with [Astro](https://astro.build) and deployed to [Netlify](https://netlify.com).
 
 ## Structure
 
@@ -27,4 +27,4 @@ Personal site and project/blog notes, built with [Astro](https://astro.build) an
 
 ## Deploying
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The repo's **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
+Netlify is connected to this repo and auto-deploys on every push to `master`. Build settings (`npm run build`, publish `dist`, Node 22) are pinned in [`netlify.toml`](./netlify.toml) so they don't depend on the dashboard config.
