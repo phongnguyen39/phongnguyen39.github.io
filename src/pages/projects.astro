@@ -8,17 +8,15 @@ const projects = [
     description:
       "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
     link: 'https://learning-quest-phong.netlify.app',
-    github: 'https://github.com/phongnguyen39/learning_quest',
-    tech: ['JavaScript', 'PWA / Service Worker', 'Netlify Functions', 'Netlify Blobs', 'Built with Claude Code'],
+    builtWithClaude: true,
   },
   {
     title: 'phongnguyendev.com',
     year: '2026',
     description:
-      "This site. Rebuilt from a static Bootstrap/jQuery page into Astro with Markdown content collections, continuously deployed on Netlify.",
+      "This site — rebuilt from a static page into a faster, cleaner experience with a refreshed look.",
     link: 'https://www.phongnguyendev.com',
-    github: 'https://github.com/phongnguyen39/phongnguyen39.github.io',
-    tech: ['Astro', 'Markdown', 'Netlify CI/CD', 'Built with Claude Code'],
+    builtWithClaude: true,
   },
   {
     title: 'Safe Beacon',
@@ -51,16 +49,26 @@ const projects = [
             <span class="project-year">{project.year}</span>
           </div>
           <p>{project.description}</p>
-          <ul class="chip-row">
-            {project.tech.map((t) => (
-              <li class={t === 'Built with Claude Code' ? 'chip' : 'chip chip-outline'}>{t}</li>
-            ))}
-          </ul>
+
+          {project.builtWithClaude ? (
+            <ul class="chip-row">
+              <li class="chip">Built with Claude Code</li>
+            </ul>
+          ) : (
+            <ul class="chip-row">
+              {project.tech.map((t) => (
+                <li class="chip chip-outline">{t}</li>
+              ))}
+            </ul>
+          )}
+
           <p class="project-links">
             {project.link && (
               <a class="btn btn-primary btn-sm" href={project.link} target="_blank" rel="noopener">Live site</a>
             )}
-            <a class="btn btn-ghost btn-sm" href={project.github} target="_blank" rel="noopener">GitHub</a>
+            {!project.builtWithClaude && project.github && (
+              <a class="btn btn-ghost btn-sm" href={project.github} target="_blank" rel="noopener">GitHub</a>
+            )}
           </p>
         </article>
       ))}
