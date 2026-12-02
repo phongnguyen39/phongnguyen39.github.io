@@ -3,16 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const domains = ['healthcare', 'web dev', 'data analysis', 'data viz'];
 
-const skills = [
-  'Astro',
-  'TypeScript',
-  'React',
-  'Angular',
-  'Node.js',
-  'Netlify Functions',
-  'PWA / Offline apps',
-  'AWS',
-  'Python',
+const aiProjects = [
+  {
+    title: 'This site',
+    description:
+      'Rebuilt end-to-end from a static Bootstrap/jQuery page into Astro, migrated years of old content, and diagnosed a live production outage down to a Node version mismatch — all paired with Claude Code.',
+  },
+  {
+    title: 'Learning Quest',
+    description:
+      'A homeschool math & reading PWA for my kids, built from scratch with Claude Code: offline support, a parent dashboard, and a sync API running on Netlify Functions.',
+  },
 ];
 ---
 
@@ -38,14 +39,21 @@ const skills = [
     </div>
   </section>
 
-  <section class="skills">
+  <section class="ai-work">
     <div class="wrapper">
-      <h3 class="section-label">Tools &amp; tech I've been using lately</h3>
-      <ul class="skill-chips">
-        {skills.map((skill) => (
-          <li class="chip chip-outline">{skill}</li>
+      <h3 class="section-label">Building with AI</h3>
+      <p class="ai-work-intro">
+        I pair with AI tools (Claude Code) on my personal projects — I drive the architecture and
+        decisions, AI speeds up the drafting, refactoring, and debugging. A couple of recent examples:
+      </p>
+      <div class="projects-grid">
+        {aiProjects.map((project) => (
+          <article class="project-card">
+            <h2>{project.title}</h2>
+            <p>{project.description}</p>
+          </article>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 

@@ -9,7 +9,7 @@ const projects = [
       "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
     link: 'https://learning-quest-phong.netlify.app',
     github: 'https://github.com/phongnguyen39/learning_quest',
-    tech: ['JavaScript', 'PWA / Service Worker', 'Netlify Functions', 'Netlify Blobs'],
+    tech: ['JavaScript', 'PWA / Service Worker', 'Netlify Functions', 'Netlify Blobs', 'Built with Claude Code'],
   },
   {
     title: 'phongnguyendev.com',
@@ -18,7 +18,7 @@ const projects = [
       "This site. Rebuilt from a static Bootstrap/jQuery page into Astro with Markdown content collections, continuously deployed on Netlify.",
     link: 'https://www.phongnguyendev.com',
     github: 'https://github.com/phongnguyen39/phongnguyen39.github.io',
-    tech: ['Astro', 'Markdown', 'Netlify CI/CD'],
+    tech: ['Astro', 'Markdown', 'Netlify CI/CD', 'Built with Claude Code'],
   },
   {
     title: 'Safe Beacon',
@@ -53,7 +53,7 @@ const projects = [
           <p>{project.description}</p>
           <ul class="chip-row">
             {project.tech.map((t) => (
-              <li class="chip chip-outline">{t}</li>
+              <li class={t === 'Built with Claude Code' ? 'chip' : 'chip chip-outline'}>{t}</li>
             ))}
           </ul>
           <p class="project-links">
