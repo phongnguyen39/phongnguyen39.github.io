@@ -376,13 +376,6 @@ img {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
-.fun-stat {
-  padding-bottom: 3rem;
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
 /* Page content */
 
 main {

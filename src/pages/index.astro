@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const domains = ['healthcare', 'web dev', 'data analysis', 'data viz'];
+const focusAreas = ['incident response', 'healthcare SaaS', 'AWS', 'EHR integrations'];
 
 const aiProjects = [
   {
@@ -24,11 +24,12 @@ const aiProjects = [
       <p class="hero-eyebrow">Hi, I'm</p>
       <h2 class="hero-name">Phong Nguyen</h2>
       <p class="hero-lede">
-        Web developer in California, building things at the intersection of{' '}
-        <strong>healthcare</strong>, <strong>web dev</strong>, and <strong>data</strong>.
+        Support Manager leading incident response for high-availability healthcare SaaS at Qventus —
+        from P0 outages through root-cause reviews. Outside of work, I build small projects
+        (including this site) paired with AI.
       </p>
       <div class="hero-tags">
-        {domains.map((tag) => (
+        {focusAreas.map((tag) => (
           <span class="chip">{tag}</span>
         ))}
       </div>
@@ -56,20 +57,4 @@ const aiProjects = [
       </div>
     </div>
   </section>
-
-  <p id="fun-stat" class="fun-stat wrapper"></p>
-
-  <script>
-    const el = document.getElementById('fun-stat');
-    fetch('https://api.github.com/users/phongnguyen39')
-      .then((res) => res.json())
-      .then((data) => {
-        if (el && data && typeof data.public_repos === 'number') {
-          el.innerHTML = `<a href="https://github.com/phongnguyen39">Just for fun... this is an API call to GitHub | ${data.public_repos} repos</a>`;
-        }
-      })
-      .catch(() => {
-        if (el) el.textContent = '';
-      });
-  </script>
 </BaseLayout>
