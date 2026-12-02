@@ -8,7 +8,7 @@ Personal single-page site, built with [Astro](https://astro.build) and deployed 
 /
 ├── public/               static assets served as-is (images, favicon, CNAME)
 ├── src/
-│   ├── components/       SiteHeader, etc.
+│   ├── components/       SocialFloat, etc.
 │   ├── layouts/          BaseLayout
 │   ├── pages/            index (hero + projects, single page)
 │   └── styles/           global.css

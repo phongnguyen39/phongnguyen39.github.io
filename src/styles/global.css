@@ -85,126 +85,54 @@ img {
   padding: 0 1.5rem;
 }
 
-/* Header / nav */
+/* Floating social icons */
 
-.site-header {
-  position: sticky;
-  top: 0;
+.social-float {
+  position: fixed;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
   z-index: 999;
-  min-height: var(--header-height);
   display: flex;
-  align-items: center;
-  padding: 0.6rem 0;
-  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  flex-wrap: wrap;
-}
-
-.site-title {
-  margin: 0;
-  font-size: clamp(1rem, 2.5vw, 1.4rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--color-text);
-}
-
-.site-title a {
-  color: inherit;
-}
-
-.site-title a:hover {
-  color: inherit;
-}
-
-.site-title span {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(4px);
-  animation: fade-in 0.6s forwards cubic-bezier(0.11, 0, 0.5, 0);
-}
-
-@keyframes fade-in {
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-.site-header-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.site-nav a {
-  position: relative;
-  color: var(--color-text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding-bottom: 2px;
-}
-
-.site-nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-accent-soft);
-  transition: right 0.2s ease;
-}
-
-.site-nav a:hover {
-  color: var(--color-text);
-}
-
-.site-nav a:hover::after {
-  right: 0;
-}
-
-.site-social {
-  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
 }
 
-.site-social a {
+.social-float a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   color: var(--color-muted);
-  transition: background 0.15s ease, color 0.15s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-.site-social a:hover {
+.social-float a:hover {
   background: var(--color-surface-2);
   color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.site-social svg {
-  width: 17px;
-  height: 17px;
+.social-float svg {
+  width: 18px;
+  height: 18px;
   fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .social-float {
+    top: auto;
+    bottom: 1rem;
+    right: 1rem;
+    transform: none;
+    flex-direction: row;
+  }
 }
 
 /* Buttons & chips */
