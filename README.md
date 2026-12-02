@@ -1,43 +1,30 @@
-# Astro Starter Kit: Minimal
+# phongnguyendev.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Personal site and project/blog notes, built with [Astro](https://astro.build) and deployed to GitHub Pages via GitHub Actions.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
 /
-├── public/
+├── public/               static assets served as-is (images, favicon, CNAME)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/       SiteHeader, etc.
+│   ├── content/blog/     blog posts (Markdown + frontmatter)
+│   ├── layouts/          BaseLayout
+│   ├── pages/            index, projects, blog/index, blog/[...slug]
+│   └── styles/           global.css
+└── legacy/                archived pre-rebuild static site (not deployed)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command           | Action                                      |
+| :----------------- | :------------------------------------------- |
+| `npm install`      | Install dependencies                          |
+| `npm run dev`       | Start local dev server at `localhost:4321`    |
+| `npm run build`     | Build the production site to `./dist/`        |
+| `npm run preview`   | Preview the build locally                     |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Deploying
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The repo's **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
