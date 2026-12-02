@@ -3,16 +3,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const focusAreas = ['incident response', 'healthcare SaaS', 'AWS', 'EHR integrations'];
 
-const aiProjects = [
-  {
-    title: 'This site',
-    description:
-      'Rebuilt end-to-end from a static Bootstrap/jQuery page into Astro, migrated years of old content, and diagnosed a live production outage down to a Node version mismatch — all paired with Claude Code.',
-  },
+const projects = [
   {
     title: 'Learning Quest',
+    year: '2026',
     description:
-      'A homeschool math & reading PWA for my kids, built from scratch with Claude Code: offline support, a parent dashboard, and a sync API running on Netlify Functions.',
+      "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
+    link: 'https://learning-quest-phong.netlify.app',
+    badge: 'Built with Claude Code',
+  },
+  {
+    title: 'phongnguyendev.com',
+    year: '2026',
+    description:
+      "This site — rebuilt from a static page into a faster, cleaner, single-page experience.",
+    link: 'https://www.phongnguyendev.com',
+    badge: 'Built with Claude Code',
+  },
+  {
+    title: 'Burrow Books',
+    year: '2026',
+    description:
+      "A reading app for my kids — a weekly-updated library of classic stories, with spelling practice and comprehension quizzes built in for every chapter.",
+    link: 'https://claude.ai/artifact/3nY2usA8dWB6Eab3ENKN2N',
+    badge: 'Built with Claude',
+  },
+  {
+    title: 'Daily Action Tracker',
+    year: '2026',
+    description:
+      "A personal habit tracker — a handful of daily check-ins, streaks, and a two-week history view to build consistency one day at a time.",
+    link: 'https://claude.ai/artifact/FNarbmPGMoZnQ6pQsn5zSn',
+    badge: 'Built with Claude',
+  },
+  {
+    title: 'Homestead Scout',
+    year: '2026',
+    description:
+      "A house-hunting tool that ranks listings against the criteria that matter most to my family, with adjustable weights and map links for each one.",
+    link: 'https://claude.ai/artifact/Pb51C4gBySJJmXaVRTGg5v',
+    badge: 'Built with Claude',
+  },
+  {
+    title: 'Safe Beacon',
+    year: '2019',
+    description:
+      'Web application that sends vital information about a user to selected contacts in the event of an emergency.',
+  },
+  {
+    title: 'Alphabet',
+    year: '2019',
+    description: 'Web application that generates random letters and words for new learners.',
   },
 ];
 ---
@@ -34,24 +75,37 @@ const aiProjects = [
         ))}
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/projects">View projects</a>
-        <a class="btn btn-ghost" href="/blog">Read the blog</a>
+        <a class="btn btn-primary" href="#projects">View projects</a>
       </div>
     </div>
   </section>
 
-  <section class="ai-work">
+  <section class="ai-work" id="projects">
     <div class="wrapper">
-      <h3 class="section-label">Building with AI</h3>
+      <h3 class="section-label">Projects</h3>
       <p class="ai-work-intro">
-        I pair with AI tools (Claude Code) on my personal projects — I drive the architecture and
-        decisions, AI speeds up the drafting, refactoring, and debugging. A couple of recent examples:
+        A mix of what I'm building now — paired with Claude Code — and a couple of earlier pieces.
       </p>
       <div class="projects-grid">
-        {aiProjects.map((project) => (
+        {projects.map((project) => (
           <article class="project-card">
-            <h2>{project.title}</h2>
+            <div class="project-card-head">
+              <h2>{project.title}</h2>
+              <span class="project-year">{project.year}</span>
+            </div>
             <p>{project.description}</p>
+
+            {project.badge && (
+              <ul class="chip-row">
+                <li class="chip">{project.badge}</li>
+              </ul>
+            )}
+
+            {project.link && (
+              <p class="project-links">
+                <a class="btn btn-primary btn-sm" href={project.link} target="_blank" rel="noopener">Live site</a>
+              </p>
+            )}
           </article>
         ))}
       </div>

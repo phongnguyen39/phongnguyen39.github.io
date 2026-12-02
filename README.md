@@ -1,6 +1,6 @@
 # phongnguyendev.com
 
-Personal site and project/blog notes, built with [Astro](https://astro.build) and deployed to [Netlify](https://netlify.com).
+Personal single-page site, built with [Astro](https://astro.build) and deployed to [Netlify](https://netlify.com).
 
 ## Structure
 
@@ -9,9 +9,8 @@ Personal site and project/blog notes, built with [Astro](https://astro.build) an
 ├── public/               static assets served as-is (images, favicon, CNAME)
 ├── src/
 │   ├── components/       SiteHeader, etc.
-│   ├── content/blog/     blog posts (Markdown + frontmatter)
 │   ├── layouts/          BaseLayout
-│   ├── pages/            index, projects, blog/index, blog/[...slug]
+│   ├── pages/            index (hero + projects, single page)
 │   └── styles/           global.css
 ```
 
