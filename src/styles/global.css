@@ -85,17 +85,23 @@ img {
   padding: 0 1.5rem;
 }
 
-/* Floating social icons */
+/* Social icons: inline next to the hero CTA up to desktop widths, where the
+   content column leaves enough side margin for a true floating sidebar. */
 
 .social-float {
-  position: fixed;
-  top: 50%;
-  right: 1.5rem;
-  transform: translateY(-50%);
-  z-index: 999;
   display: flex;
-  flex-direction: column;
   gap: 0.75rem;
+}
+
+@media (min-width: 1240px) {
+  .social-float {
+    position: fixed;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    z-index: 999;
+    flex-direction: column;
+  }
 }
 
 .social-float a {
@@ -126,16 +132,6 @@ img {
   width: 18px;
   height: 18px;
   fill: currentColor;
-}
-
-@media (max-width: 640px) {
-  .social-float {
-    top: auto;
-    bottom: 1rem;
-    right: 1rem;
-    transform: none;
-    flex-direction: row;
-  }
 }
 
 /* Buttons & chips */
@@ -332,9 +328,9 @@ img {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-accent-soft), var(--color-accent-strong));
-  transform: scaleX(0);
+  height: 4px;
+  background: var(--card-accent, var(--color-accent-soft));
+  transform: scaleX(0.18);
   transform-origin: left;
   transition: transform 0.25s ease;
 }
@@ -342,9 +338,9 @@ img {
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow:
-    0 20px 40px color-mix(in srgb, var(--color-accent-strong) 18%, transparent),
+    0 20px 40px color-mix(in srgb, var(--card-accent, var(--color-accent-strong)) 28%, transparent),
     var(--shadow-lg);
-  border-color: var(--color-accent-soft);
+  border-color: color-mix(in srgb, var(--card-accent, var(--color-accent-soft)) 55%, var(--color-border));
 }
 
 .project-card:hover::before {
@@ -365,11 +361,14 @@ img {
 }
 
 .project-year {
-  font-size: 0.8rem;
-  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--card-accent, var(--color-muted));
+  background: color-mix(in srgb, var(--card-accent, var(--color-muted)) 16%, transparent);
   white-space: nowrap;
   flex: none;
-  padding-top: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
 }
 
 .project-description {
@@ -383,6 +382,20 @@ img {
   flex-grow: 0;
   gap: 0.6rem;
   margin: 0;
+}
+
+.project-links .btn-primary {
+  background: var(--card-accent, var(--color-accent-strong));
+  color: #fff;
+}
+
+.project-links .btn-primary:hover {
+  background: var(--card-accent, var(--color-accent-strong));
+  filter: brightness(1.12);
+}
+
+.chip-row .chip {
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--color-border)) 35%, var(--color-border));
 }
 
 /* Footer */

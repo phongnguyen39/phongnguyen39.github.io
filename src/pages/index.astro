@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialFloat from '../components/SocialFloat.astro';
 
 const focusAreas = ['incident response', 'healthcare SaaS', 'AWS', 'EHR integrations'];
 
@@ -11,6 +12,7 @@ const projects = [
       "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
     link: 'https://learning-quest-phong.netlify.app',
     badge: 'Built with Claude Code',
+    accent: '#6366f1',
   },
   {
     title: 'phongnguyendev.com',
@@ -19,6 +21,7 @@ const projects = [
       "This site — rebuilt from a static page into a faster, cleaner, single-page experience.",
     link: 'https://www.phongnguyendev.com',
     badge: 'Built with Claude Code',
+    accent: '#38bdf8',
   },
   {
     title: 'Burrow Books',
@@ -27,6 +30,7 @@ const projects = [
       "A reading app for my kids — a weekly-updated library of classic stories, with spelling practice and comprehension quizzes built in for every chapter.",
     link: 'https://claude.ai/artifact/3nY2usA8dWB6Eab3ENKN2N',
     badge: 'Built with Claude',
+    accent: '#f59e0b',
   },
   {
     title: 'Daily Action Tracker',
@@ -35,6 +39,7 @@ const projects = [
       "A personal habit tracker — a handful of daily check-ins, streaks, and a two-week history view to build consistency one day at a time.",
     link: 'https://claude.ai/artifact/FNarbmPGMoZnQ6pQsn5zSn',
     badge: 'Built with Claude',
+    accent: '#22c55e',
   },
   {
     title: 'Homestead Scout',
@@ -43,17 +48,20 @@ const projects = [
       "A house-hunting tool that ranks listings against the criteria that matter most to my family, with adjustable weights and map links for each one.",
     link: 'https://claude.ai/artifact/Pb51C4gBySJJmXaVRTGg5v',
     badge: 'Built with Claude',
+    accent: '#14b8a6',
   },
   {
     title: 'Safe Beacon',
     year: '2019',
     description:
       'Web application that sends vital information about a user to selected contacts in the event of an emergency.',
+    accent: '#f43f5e',
   },
   {
     title: 'Alphabet',
     year: '2019',
     description: 'Web application that generates random letters and words for new learners.',
+    accent: '#a855f7',
   },
 ];
 ---
@@ -76,6 +84,7 @@ const projects = [
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">View projects</a>
+        <SocialFloat />
       </div>
     </div>
   </section>
@@ -88,7 +97,7 @@ const projects = [
       </p>
       <div class="projects-grid">
         {projects.map((project) => (
-          <article class="project-card">
+          <article class="project-card" style={`--card-accent: ${project.accent}`}>
             <div class="project-card-head">
               <h2>{project.title}</h2>
               <span class="project-year">{project.year}</span>

@@ -1,5 +1,4 @@
 ---
-import SocialFloat from '../components/SocialFloat.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +19,6 @@ const { title = 'Phong Nguyen', description = 'Phong Nguyen — Support Manager 
     <title>{title}</title>
   </head>
   <body>
-    <SocialFloat />
     <slot />
     <footer class="site-footer">
       <p>&copy; {new Date().getFullYear()} Phong Nguyen</p>
