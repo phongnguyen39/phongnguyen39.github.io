@@ -199,15 +199,6 @@ img {
   font-weight: 500;
 }
 
-.chip-row {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  margin: 0.9rem 0 1.2rem;
-}
-
 /* Hero */
 
 .hero {
@@ -355,6 +346,8 @@ img {
 }
 
 .project-card h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0;
@@ -392,10 +385,6 @@ img {
 .project-links .btn-primary:hover {
   background: var(--card-accent, var(--color-accent-strong));
   filter: brightness(1.12);
-}
-
-.chip-row .chip {
-  border: 1px solid color-mix(in srgb, var(--card-accent, var(--color-border)) 35%, var(--color-border));
 }
 
 /* Footer */

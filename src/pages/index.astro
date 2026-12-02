@@ -11,17 +11,7 @@ const projects = [
     description:
       "A homeschool math & reading practice app for my kids — multi-student progress tracking, a parent dashboard, and full offline support as an installable PWA.",
     link: 'https://learning-quest-phong.netlify.app',
-    badge: 'Built with Claude Code',
     accent: '#6366f1',
-  },
-  {
-    title: 'phongnguyendev.com',
-    year: '2026',
-    description:
-      "This site — rebuilt from a static page into a faster, cleaner, single-page experience.",
-    link: 'https://www.phongnguyendev.com',
-    badge: 'Built with Claude Code',
-    accent: '#38bdf8',
   },
   {
     title: 'Burrow Books',
@@ -29,7 +19,6 @@ const projects = [
     description:
       "A reading app for my kids — a weekly-updated library of classic stories, with spelling practice and comprehension quizzes built in for every chapter.",
     link: 'https://claude.ai/artifact/3nY2usA8dWB6Eab3ENKN2N',
-    badge: 'Built with Claude',
     accent: '#f59e0b',
   },
   {
@@ -38,7 +27,6 @@ const projects = [
     description:
       "A personal habit tracker — a handful of daily check-ins, streaks, and a two-week history view to build consistency one day at a time.",
     link: 'https://claude.ai/artifact/FNarbmPGMoZnQ6pQsn5zSn',
-    badge: 'Built with Claude',
     accent: '#22c55e',
   },
   {
@@ -47,7 +35,6 @@ const projects = [
     description:
       "A house-hunting tool that ranks listings against the criteria that matter most to my family, with adjustable weights and map links for each one.",
     link: 'https://claude.ai/artifact/Pb51C4gBySJJmXaVRTGg5v',
-    badge: 'Built with Claude',
     accent: '#14b8a6',
   },
   {
@@ -103,12 +90,6 @@ const projects = [
               <span class="project-year">{project.year}</span>
             </div>
             <p class="project-description">{project.description}</p>
-
-            {project.badge && (
-              <ul class="chip-row">
-                <li class="chip">{project.badge}</li>
-              </ul>
-            )}
 
             {project.link && (
               <p class="project-links">
